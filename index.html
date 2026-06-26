@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>贪吃蛇</h1>
+      <p class="subtitle">更大版图 · 三种难度 · 特殊食物与障碍物</p>
+    </header>
+
+    <div class="layout">
+      <main class="game-panel">
+        <div class="player-bar">
+          <label class="name-field" for="player-name">
+            <span>玩家昵称</span>
+            <input id="player-name" type="text" maxlength="12" placeholder="输入昵称" />
+          </label>
+          <button id="btn-sound" type="button" class="btn icon-btn" aria-label="切换音效" title="切换音效">
+            🔊
+          </button>
+        </div>
+
+        <div class="settings-bar">
+          <fieldset class="difficulty-field" id="difficulty-field">
+            <legend>难度</legend>
+            <div class="difficulty-options">
+              <label class="diff-option">
+                <input type="radio" name="difficulty" value="easy" checked />
+                <span>低</span>
+              </label>
+              <label class="diff-option">
+                <input type="radio" name="difficulty" value="medium" />
+                <span>中</span>
+              </label>
+              <label class="diff-option">
+                <input type="radio" name="difficulty" value="hard" />
+                <span>高</span>
+              </label>
+            </div>
+          </fieldset>
+          <p id="difficulty-desc" class="difficulty-desc">穿墙模式 · 慢速 · 无障碍</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="label">得分</span>
+            <span id="score" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">个人最高</span>
+            <span id="high-score" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">长度</span>
+            <span id="length" class="value">3</span>
+          </div>
+          <div class="stat">
+            <span class="label">连击</span>
+            <span id="combo" class="value">×1</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="720" height="720" aria-label="贪吃蛇游戏画布"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-card">
+              <h2 id="overlay-title">游戏暂停</h2>
+              <p id="overlay-message">按空格键继续</p>
+              <div id="overlay-extra" class="overlay-extra hidden"></div>
+              <button id="overlay-btn" type="button">继续游戏</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-legend">
+          <span class="legend-item"><i class="dot normal"></i>普通 +10</span>
+          <span class="legend-item"><i class="dot golden"></i>金果 +30</span>
+          <span class="legend-item"><i class="dot speed"></i>闪电 +15 加速</span>
+          <span class="legend-item"><i class="dot obstacle"></i>障碍</span>
+        </div>
+
+        <div class="controls">
+          <button id="btn-start" type="button" class="btn primary">开始游戏</button>
+          <button id="btn-pause" type="button" class="btn" disabled>暂停</button>
+          <button id="btn-restart" type="button" class="btn" disabled>重新开始</button>
+        </div>
+
+        <div class="dpad" aria-label="方向控制">
+          <button class="dpad-btn up" data-dir="up" type="button" aria-label="向上">▲</button>
+          <button class="dpad-btn left" data-dir="left" type="button" aria-label="向左">◀</button>
+          <button class="dpad-btn right" data-dir="right" type="button" aria-label="向右">▶</button>
+          <button class="dpad-btn down" data-dir="down" type="button" aria-label="向下">▼</button>
+        </div>
+
+        <p class="hint">
+          键盘：方向键 / WASD 移动，空格暂停，Enter 重新开始 · 连续吃食物可触发连击加分
+        </p>
+      </main>
+
+      <aside class="leaderboard-panel">
+        <div class="leaderboard-header">
+          <h2>全网排行榜</h2>
+          <button id="btn-refresh-board" type="button" class="btn small" title="刷新排行榜">刷新</button>
+        </div>
+        <p id="board-status" class="leaderboard-tip">连接服务器中...</p>
+        <ol id="leaderboard" class="leaderboard-list"></ol>
+
+        <div class="tips-panel">
+          <h3>难度说明</h3>
+          <ul>
+            <li><strong>低</strong>：32×32 大地图，穿墙不死，速度慢</li>
+            <li><strong>中</strong>：36×36，撞墙结束，5 个障碍</li>
+            <li><strong>高</strong>：40×40，极速成长，12 个障碍</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
